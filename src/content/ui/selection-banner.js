@@ -10,14 +10,15 @@ export class SelectionBanner {
     this.#uiHost = uiHost;
   }
 
-  show(onCancel) {
+  /** @param {string} cancelKey how the cancel shortcut is written, e.g. "Esc" */
+  show(onCancel, cancelKey) {
     this.hide();
     this.#element = h(
       'div',
       { class: 'peh-banner', role: 'status' },
       h('span', { class: 'peh-dot' }),
       h('span', { text: t('bannerText') }),
-      h('button', { class: 'peh-link-button', type: 'button', text: t('bannerCancel'), onClick: onCancel }),
+      h('button', { class: 'peh-link-button', type: 'button', text: t('bannerCancel', cancelKey), onClick: onCancel }),
     );
     this.#uiHost.getContainer().appendChild(this.#element);
   }

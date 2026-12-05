@@ -1,5 +1,7 @@
 import { MESSAGE_TYPES, RELAY_TARGETS, TIMING } from '../shared/constants.js';
 import { listenForMessages, sendToBackground } from '../shared/messaging.js';
+import { DEFAULT_HOTKEYS } from '../shared/constants.js';
+import { formatCombo, matchesCombo } from '../shared/hotkeys.js';
 import { initI18n, t } from '../shared/i18n.js';
 import { getPageContext } from '../shared/url-matcher.js';
 import { RuleStore } from '../storage/rule-store.js';
@@ -60,12 +62,16 @@ export class ContentApp {
   #rules = [];
   #settings = null;
   #isActive = false;
+  #hotkeys = { ...DEFAULT_HOTKEYS };
 
   async start() {
     if (!this.#page) return; // not a normal website (e.g. about:blank frame) - nothing to scope rules to
 
     // Listen first so popup messages that arrive during the async storage read are not lost.
     listenForMessages((message) => this.#handleMessage(message));
+
+    // Capture phase: the toggle shortcut works even when the page handles keys itself.
+    window.addEventListener('keydown', (event) => this.#onHotkey(event), true);
 
     await initI18n();
     await this.#reload();
@@ -90,6 +96,8 @@ export class ContentApp {
     this.#rules = rules;
     this.#settings = settings;
     this.#isActive = SettingsStore.isActiveFor(settings, this.#page.hostname);
+    this.#hotkeys = settings.hotkeys;
+    this.#selection.setHotkeys(settings.hotkeys);
 
     if (!this.#isActive) this.#leaveSelection();
     this.#refresh(true);
@@ -133,12 +141,22 @@ export class ContentApp {
     }
   }
 
+  // ---- keyboard ----------------------------------------------------------------------
+
+  /** The configurable "pick element" shortcut: ask the background to toggle selection in this tab. */
+  #onHotkey(event) {
+    if (!this.#isActive || event.repeat || !matchesCombo(event, this.#hotkeys.toggle)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    sendToBackground({ type: MESSAGE_TYPES.TOGGLE_SELECTION });
+  }
+
   // ---- selection ----------------------------------------------------------------------
 
   #enterSelection() {
     if (!this.#isActive) return; // paused/disabled: a rule saved now would not apply
     this.#selection.start();
-    if (this.#isTopFrame) this.#banner.show(() => this.#exitSelectionEverywhere());
+    if (this.#isTopFrame) this.#banner.show(() => this.#exitSelectionEverywhere(), formatCombo(this.#hotkeys.cancel));
   }
 
   #leaveSelection() {

@@ -1,4 +1,5 @@
-import { ELEMENT_NODE } from '../shared/constants.js';
+import { DEFAULT_HOTKEYS, ELEMENT_NODE } from '../shared/constants.js';
+import { actionForCombo, eventToCombo } from '../shared/hotkeys.js';
 import { buildLabel } from '../selectors/element-description.js';
 
 const STATE = Object.freeze({ IDLE: 'idle', HOVERING: 'hovering', CONFIRMING: 'confirming' });
@@ -11,8 +12,6 @@ const TRACKED_EVENTS = ['mousemove'];
 const ALL_POINTER_EVENTS = [...BLOCKED_ACTION_EVENTS, ...BLOCKED_HOVER_EVENTS, ...TRACKED_EVENTS];
 
 const FRAME_TAGS = new Set(['iframe', 'frame']);
-
-const KEYS = Object.freeze({ CANCEL: 'Escape', PARENT: 'ArrowUp', CHILD: 'ArrowDown', SELECT: 'Enter' });
 
 /**
  * The element picker.
@@ -34,6 +33,7 @@ export class SelectionMode {
   #pendingTarget = null;
   #frameRequest = 0;
   #hasRequestedFocus = false;
+  #hotkeys = { ...DEFAULT_HOTKEYS };
 
   #highlighter;
   #uiHost;
@@ -45,6 +45,11 @@ export class SelectionMode {
     this.#uiHost = uiHost;
     this.#onSelect = onSelect;
     this.#onExit = onExit;
+  }
+
+  /** The user's shortcuts (cancel, parent, child, confirm). */
+  setHotkeys(hotkeys) {
+    this.#hotkeys = hotkeys;
   }
 
   get active() {
@@ -129,15 +134,19 @@ export class SelectionMode {
   #onKeyDown = (event) => {
     if (this.#uiHost.ownsEventPath(event.composedPath())) return; // the modal handles its own keys
 
-    if (event.key === KEYS.CANCEL) {
+    const combo = eventToCombo(event);
+    if (!combo) return;
+    const action = actionForCombo(this.#hotkeys, combo);
+
+    if (action === 'cancel') {
       consume(event);
       this.#onExit();
       return;
     }
     if (this.#state !== STATE.HOVERING || !this.#current) return;
 
-    switch (event.key) {
-      case KEYS.PARENT: {
+    switch (action) {
+      case 'parent': {
         const parent = getParent(this.#current);
         if (parent && isSelectable(parent)) {
           this.#descendants.push(this.#current);
@@ -146,13 +155,13 @@ export class SelectionMode {
         consume(event);
         break;
       }
-      case KEYS.CHILD: {
+      case 'child': {
         const child = this.#descendants.pop();
         if (child) this.#showCurrent(child);
         consume(event);
         break;
       }
-      case KEYS.SELECT:
+      case 'confirm':
         consume(event);
         this.#state = STATE.CONFIRMING;
         this.#onSelect(this.#current);

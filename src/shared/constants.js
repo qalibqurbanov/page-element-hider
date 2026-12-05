@@ -9,7 +9,7 @@ export const EXTENSION_NAME = 'Page Element Hider';
 export const STORAGE_KEYS = Object.freeze({
   /** Record<ruleId, HiddenRule> */
   RULES: 'rules',
-  /** { enabled: boolean, pausedHostnames: string[], language: 'auto' | 'en' | 'ru' | 'az' } */
+  /** { enabled: boolean, pausedHostnames: string[], language: 'en' | 'ru' | 'az' } */
   SETTINGS: 'settings',
   /** { ruleIds: string[], at: number } - what the "Undo" button removes */
   LAST_HIDE: 'lastHide',
@@ -18,7 +18,19 @@ export const STORAGE_KEYS = Object.freeze({
 export const DEFAULT_SETTINGS = Object.freeze({
   enabled: true,
   pausedHostnames: [],
-  language: 'auto',
+  language: 'en',
+});
+
+/**
+ * Keyboard shortcuts the user can change in Settings. "toggle" works on the page at any time;
+ * the others only apply while the element picker is open.
+ */
+export const DEFAULT_HOTKEYS = Object.freeze({
+  toggle: 'Alt+Shift+H',
+  cancel: 'Escape',
+  parent: 'ArrowUp',
+  child: 'ArrowDown',
+  confirm: 'Enter',
 });
 
 /**
@@ -77,6 +89,8 @@ export const TIMING = Object.freeze({
 export const MESSAGE_TYPES = Object.freeze({
   /** popup/background -> content: { active: boolean } */
   SET_SELECTION_MODE: 'peh:set-selection-mode',
+  /** content -> background: the toggle hotkey was pressed in this tab */
+  TOGGLE_SELECTION: 'peh:toggle-selection',
   /** popup/background -> top frame: replies { selecting: boolean } */
   GET_SELECTION_STATE: 'peh:get-selection-state',
   /** content -> background: ask the background to forward `payload` to another frame */

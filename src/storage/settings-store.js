@@ -1,5 +1,6 @@
-import { DEFAULT_SETTINGS, STORAGE_KEYS } from '../shared/constants.js';
-import { AUTO_LANGUAGE, LANGUAGES } from '../shared/i18n.js';
+import { DEFAULT_HOTKEYS, DEFAULT_SETTINGS, STORAGE_KEYS } from '../shared/constants.js';
+import { hotkeyOverrides, mergeHotkeys } from '../shared/hotkeys.js';
+import { DEFAULT_LANGUAGE, LANGUAGES } from '../shared/i18n.js';
 import { normalizeHostname } from '../shared/url-matcher.js';
 import { readValue, subscribeToKeys, writeValues } from './storage-area.js';
 
@@ -7,7 +8,8 @@ import { readValue, subscribeToKeys, writeValues } from './storage-area.js';
  * Global switches:
  *  - `enabled`: master switch ("temporarily disable all hiding rules")
  *  - `pausedHostnames`: websites where hiding is paused (rules are kept, just not applied)
- *  - `language`: 'auto' (follow the browser) or a supported language code
+ *  - `language`: a supported language code (English by default)
+ *  - `hotkeys`: only the shortcuts the user changed (see DEFAULT_HOTKEYS); `get()` returns them merged
  */
 export class SettingsStore {
   async get() {
@@ -17,7 +19,8 @@ export class SettingsStore {
       pausedHostnames: Array.isArray(stored.pausedHostnames)
         ? [...new Set(stored.pausedHostnames.map(normalizeHostname).filter(Boolean))]
         : [...DEFAULT_SETTINGS.pausedHostnames],
-      language: LANGUAGES.some((language) => language.code === stored.language) ? stored.language : AUTO_LANGUAGE,
+      language: LANGUAGES.some((language) => language.code === stored.language) ? stored.language : DEFAULT_LANGUAGE,
+      hotkeys: mergeHotkeys(stored.hotkeys),
     };
   }
 
@@ -29,6 +32,19 @@ export class SettingsStore {
   async setLanguage(language) {
     const settings = await this.get();
     await this.#save({ ...settings, language });
+  }
+
+  async setHotkey(action, combo) {
+    if (!(action in DEFAULT_HOTKEYS)) return;
+    const settings = await this.get();
+    await this.#save({ ...settings, hotkeys: { ...settings.hotkeys, [action]: combo } });
+  }
+
+  /** Restores one shortcut (or all of them when `action` is omitted) to its default. */
+  async resetHotkeys(action) {
+    const settings = await this.get();
+    const hotkeys = action ? { ...settings.hotkeys, [action]: DEFAULT_HOTKEYS[action] } : { ...DEFAULT_HOTKEYS };
+    await this.#save({ ...settings, hotkeys });
   }
 
   async setSitePaused(hostname, paused) {
@@ -49,6 +65,6 @@ export class SettingsStore {
   }
 
   #save(settings) {
-    return writeValues({ [STORAGE_KEYS.SETTINGS]: settings });
+    return writeValues({ [STORAGE_KEYS.SETTINGS]: { ...settings, hotkeys: hotkeyOverrides(settings.hotkeys) } });
   }
 }

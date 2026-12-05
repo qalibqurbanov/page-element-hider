@@ -9,25 +9,22 @@ import { SettingsStore } from '../storage/settings-store.js';
  * Background service worker. It is intentionally thin and stateless (MV3 workers are
  * suspended at any time):
  *   1. relays messages between frames of a tab (content scripts cannot reach each other),
- *   2. handles the keyboard shortcut,
+ *   2. toggles selection mode when a page reports its toggle hotkey (shortcuts are configurable
+ *      in Settings and handled in the page, because extensions cannot rebind browser commands),
  *   3. shows an "OFF" badge while hiding is globally disabled.
  * All listeners are registered synchronously at top level, as MV3 requires.
  */
 
-const COMMANDS = Object.freeze({ TOGGLE_SELECTION: 'toggle-selection-mode' });
 const BADGE_OFF_COLOR = '#6b7280';
 
 const settingsStore = new SettingsStore();
 
 listenForMessages((message, sender) => {
   if (message.type === MESSAGE_TYPES.RELAY) return relayMessage(message, sender);
+  if (message.type === MESSAGE_TYPES.TOGGLE_SELECTION && sender.tab?.id !== undefined) {
+    return toggleSelectionMode(sender.tab.id).then((delivered) => ({ delivered }));
+  }
   return undefined;
-});
-
-api.commands.onCommand.addListener(async (command, tab) => {
-  if (command !== COMMANDS.TOGGLE_SELECTION) return;
-  const tabId = tab?.id ?? (await getActiveTabId());
-  if (tabId !== undefined) await toggleSelectionMode(tabId);
 });
 
 settingsStore.onChange(updateBadge);
@@ -57,11 +54,6 @@ async function relayMessage(message, sender) {
 async function deliver(tabId, payload, options) {
   const { delivered } = await trySendToTab(tabId, payload, options);
   return { delivered };
-}
-
-async function getActiveTabId() {
-  const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-  return tab?.id;
 }
 
 async function updateBadge() {

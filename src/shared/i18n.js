@@ -13,14 +13,13 @@ import { STORAGE_KEYS } from './constants.js';
  * Intl.PluralRules; `<key>_other` is the required fallback.
  */
 
-export const AUTO_LANGUAGE = 'auto';
 /** Endonyms are never translated, so a user can always find their own language. */
 export const LANGUAGES = Object.freeze([
   { code: 'en', name: 'English' },
   { code: 'ru', name: 'Русский' },
   { code: 'az', name: 'Azərbaycanca' },
 ]);
-const DEFAULT_LANGUAGE = 'en';
+export const DEFAULT_LANGUAGE = 'en';
 
 const catalogCache = new Map();
 let current = { language: DEFAULT_LANGUAGE, messages: {} };
@@ -28,16 +27,9 @@ let english = {};
 
 const isSupported = (code) => LANGUAGES.some((language) => language.code === code);
 
-/** "auto" / unknown -> the browser language if we have it, else English. */
+/** English is the default; anything unknown (including the old "auto" setting) means English. */
 export function resolveLanguage(preference) {
-  if (isSupported(preference)) return preference;
-  let ui = DEFAULT_LANGUAGE;
-  try {
-    ui = (api.i18n.getUILanguage() || DEFAULT_LANGUAGE).toLowerCase().split('-')[0];
-  } catch {
-    // fall through to English
-  }
-  return isSupported(ui) ? ui : DEFAULT_LANGUAGE;
+  return isSupported(preference) ? preference : DEFAULT_LANGUAGE;
 }
 
 function loadCatalog(language) {
@@ -55,9 +47,9 @@ function loadCatalog(language) {
 async function readLanguagePreference() {
   try {
     const result = await api.storage.local.get(STORAGE_KEYS.SETTINGS);
-    return result[STORAGE_KEYS.SETTINGS]?.language ?? AUTO_LANGUAGE;
+    return result[STORAGE_KEYS.SETTINGS]?.language ?? DEFAULT_LANGUAGE;
   } catch {
-    return AUTO_LANGUAGE;
+    return DEFAULT_LANGUAGE;
   }
 }
 
@@ -117,12 +109,17 @@ export function tn(key, count, ...substitutions) {
   return lookup(`${key}_${category}`, args) || t(`${key}_other`, ...args);
 }
 
+/** A tooltip as plain text (markers removed, lines joined) - used as an accessible name. */
+export function plainTip(text) {
+  return text.replace(/^@\w+\s+/gm, '').replace(/\n+/g, '. ').trim();
+}
+
 /**
  * Fills static HTML. Supported attributes:
  *   data-i18n="key"                 -> textContent
  *   data-i18n-placeholder="key"     -> placeholder
  *   data-i18n-aria-label="key"      -> aria-label
- *   data-i18n-title="key"           -> title (tooltip)
+ *   data-i18n-tip="key"             -> data-tip (designed tooltip, see tooltip.js)
  * Also sets <html lang> and (<html data-i18n-doc-title>) the page title.
  */
 export function localizeDocument(root = document) {
@@ -135,8 +132,11 @@ export function localizeDocument(root = document) {
   for (const element of root.querySelectorAll('[data-i18n-aria-label]')) {
     element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
   }
-  for (const element of root.querySelectorAll('[data-i18n-title]')) {
-    element.setAttribute('title', t(element.dataset.i18nTitle));
+  for (const element of root.querySelectorAll('[data-i18n-tip]')) {
+    const tip = t(element.dataset.i18nTip);
+    element.dataset.tip = tip;
+    // icon-only controls have no text of their own: the tip doubles as their accessible name
+    if (!element.textContent.trim() && !element.hasAttribute('aria-label')) element.setAttribute('aria-label', plainTip(tip));
   }
   const titleKey = root.documentElement.dataset.i18nDocTitle;
   if (titleKey) root.title = t(titleKey);
