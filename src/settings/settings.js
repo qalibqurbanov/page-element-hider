@@ -1,12 +1,15 @@
-import { api } from '../shared/browser-api.js';
-import { AUTO_LANGUAGE, LANGUAGES, initI18n, localizeDocument, t, tn } from '../shared/i18n.js';
+import { DEFAULT_LANGUAGE, LANGUAGES, initI18n, localizeDocument, t, tn } from '../shared/i18n.js';
 import { isValidSelector } from '../selectors/selector-resolver.js';
+import { installTooltips } from '../shared/tooltip.js';
 import { normalizeRule } from '../storage/rule-model.js';
 import { RuleStore } from '../storage/rule-store.js';
 import { MAX_IMPORT_BYTES, buildExport, exportFileName, parseImport } from '../storage/rule-transfer.js';
 import { SettingsStore } from '../storage/settings-store.js';
 import { confirmAction } from './confirm-dialog.js';
-import { icon } from './icons.js';
+import { createDropdown } from './dropdown.js';
+import { flag } from './flags.js';
+import { HotkeysView } from './hotkeys-view.js';
+import { icon } from '../shared/icons.js';
 import { editRule } from './rule-edit-dialog.js';
 import { RuleListView } from './rule-list-view.js';
 
@@ -17,22 +20,26 @@ import { RuleListView } from './rule-list-view.js';
 
 await initI18n();
 localizeDocument();
+installTooltips();
 
 const ruleStore = new RuleStore();
 const settingsStore = new SettingsStore();
 
 const elements = {
-  summary: document.getElementById('summary'),
   globalToggle: document.getElementById('global-toggle'),
+  globalIcon: document.getElementById('global-icon'),
+  globalState: document.getElementById('global-state'),
   search: document.getElementById('search'),
   addRule: document.getElementById('add-rule'),
-  language: document.getElementById('language-select'),
+  hotkeyTable: document.getElementById('hotkey-table'),
   deleteAll: document.getElementById('delete-all'),
   exportRules: document.getElementById('export-rules'),
   importRules: document.getElementById('import-rules'),
   importFile: document.getElementById('import-file'),
   rulesCount: document.getElementById('rules-count'),
-  aboutVersion: document.getElementById('about-version'),
+  pageTitle: document.getElementById('page-title'),
+  layout: document.getElementById('layout'),
+  sidebarToggle: document.getElementById('sidebar-toggle'),
   list: document.getElementById('rule-list'),
 };
 
@@ -69,13 +76,24 @@ const view = new RuleListView(elements.list, {
 });
 
 // ---- language -----------------------------------------------------------------------
-elements.language.replaceChildren(
-  new Option(t('langAuto'), AUTO_LANGUAGE),
-  ...LANGUAGES.map((language) => new Option(language.name, language.code)),
-);
+elements.language = createDropdown({
+  id: 'language-select',
+  ariaLabel: t('settingsLanguage'),
+  value: DEFAULT_LANGUAGE,
+  options: LANGUAGES.map((language) => ({ value: language.code, label: language.name, icon: () => flag(language.code) })),
+});
+elements.language.dataset.tip = t('settingsLanguageTip');
+document.getElementById('language-slot').replaceWith(elements.language);
 elements.language.addEventListener('change', async () => {
+  // Saved in settings: the popup, in-page dialogs and badge pick it up from there.
   await settingsStore.setLanguage(elements.language.value);
-  location.reload(); // simplest way to re-render every string in the new language
+  location.reload(); // re-render this page in the new language
+});
+
+// ---- hotkeys table -------------------------------------------------------------------
+const hotkeysView = new HotkeysView(elements.hotkeyTable, {
+  onSave: (action, combo) => run(() => settingsStore.setHotkey(action, combo)),
+  onReset: (action) => run(() => settingsStore.resetHotkeys(action)),
 });
 
 // ---- add a rule by hand --------------------------------------------------------------
@@ -102,7 +120,7 @@ elements.deleteAll.addEventListener('click', async () => {
   const confirmed = await confirmAction({
     title: t('deleteAllTitle'),
     message: t('deleteAllMessage', state.rules.length, siteCount),
-    warning: t('deleteAllWarning', t('popupHidingTitle')),
+    warning: t('deleteAllWarning'),
     confirmLabel: t('deleteAllConfirm'),
     danger: true,
   });
@@ -172,9 +190,11 @@ function render() {
   const visibleRules = filterRules(state.rules, state.query);
   const siteCount = new Set(state.rules.map((rule) => rule.hostname)).size;
 
-  elements.summary.textContent = t('optionsSummary', state.rules.length, siteCount);
   elements.globalToggle.checked = state.settings.enabled;
+  elements.globalIcon.replaceChildren(icon('power', 18, 2.2));
+  elements.globalState.textContent = t(state.settings.enabled ? 'globalStateOn' : 'globalStateOff');
   elements.language.value = state.settings.language;
+  hotkeysView.render(state.settings.hotkeys);
   document.body.classList.toggle('is-off', !state.settings.enabled);
   elements.rulesCount.textContent = String(state.rules.length);
   elements.deleteAll.disabled = state.rules.length === 0;
@@ -195,33 +215,62 @@ function filterRules(rules, query) {
   );
 }
 
-// ---- tabs ------------------------------------------------------------------------------
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+// ---- pages (left menu) --------------------------------------------------------------------
+const PAGES = { rules: 'settingsTabRules', backup: 'settingsTabBackup', hotkeys: 'navHotkeys', privacy: 'aboutPrivacyTitle', about: 'navAbout' };
+const navItems = [...document.querySelectorAll('.nav-item[data-page]')];
+const panels = [...document.querySelectorAll('.page-panel')];
 
-function selectTab(id, { focus = false } = {}) {
-  const target = tabs.find((tab) => tab.dataset.tab === id) ?? tabs[0];
-  for (const tab of tabs) {
-    const selected = tab === target;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
+for (const holder of document.querySelectorAll('[data-icon]')) {
+  holder.replaceChildren(icon(holder.dataset.icon, Number(holder.dataset.iconSize) || 18, Number(holder.dataset.iconStroke) || 2));
+}
+for (const item of navItems) item.addEventListener('click', () => showPage(item.dataset.page));
+
+function showPage(id) {
+  const page = id in PAGES ? id : 'rules';
+  for (const item of navItems) {
+    if (item.dataset.page === page) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
   }
-  for (const panel of panels) panel.hidden = panel.id !== `panel-${target.dataset.tab}`;
-  history.replaceState(null, '', `#${target.dataset.tab}`);
-  if (focus) target.focus();
+  for (const panel of panels) panel.hidden = panel.id !== `page-${page}`;
+  elements.pageTitle.textContent = t(PAGES[page]);
+  history.replaceState(null, '', `#${page}`);
 }
 
-for (const tab of tabs) {
-  tab.addEventListener('click', () => selectTab(tab.dataset.tab));
-  tab.addEventListener('keydown', (event) => {
-    const index = tabs.indexOf(tab);
-    const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
-    if (!(event.key in moves)) return;
-    event.preventDefault();
-    selectTab(tabs[(moves[event.key] + tabs.length) % tabs.length].dataset.tab, { focus: true });
-  });
+// ---- collapsible menu ---------------------------------------------------------------------
+const COLLAPSE_KEY = 'peh.menuCollapsed';
+
+function readCollapsed() {
+  try {
+    const stored = localStorage.getItem(COLLAPSE_KEY);
+    if (stored !== null) return stored === '1';
+  } catch {
+    // storage unavailable: fall back to the default below
+  }
+  return window.innerWidth < 760; // small windows start collapsed
 }
 
-elements.aboutVersion.textContent = t('aboutVersion', api.runtime.getManifest().version);
-selectTab(location.hash.slice(1));
+function setCollapsed(collapsed, { save = true } = {}) {
+  elements.layout.classList.toggle('is-collapsed', collapsed);
+  const label = t(collapsed ? 'sidebarExpand' : 'sidebarCollapse');
+  elements.sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+  elements.sidebarToggle.setAttribute('aria-label', label);
+  elements.sidebarToggle.dataset.tip = label;
+  // while only icons are visible, a tooltip names each item
+  for (const item of navItems) {
+    if (collapsed) item.dataset.tip = item.querySelector('.nav-label').textContent;
+    else delete item.dataset.tip;
+  }
+  if (!save) return;
+  try {
+    localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0');
+  } catch {
+    // not persisted; still works for this visit
+  }
+}
+
+elements.sidebarToggle.addEventListener('click', () => setCollapsed(!elements.layout.classList.contains('is-collapsed')));
+setCollapsed(readCollapsed(), { save: false });
+setTimeout(() => elements.layout.classList.remove('is-booting'), 80); // let the saved state paint without animating
+
+showPage(location.hash.slice(1));
 refresh();

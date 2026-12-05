@@ -1,6 +1,7 @@
 import { PATH_MODES } from '../shared/constants.js';
 import { h } from '../shared/dom-helpers.js';
 import { t } from '../shared/i18n.js';
+import { createDropdown } from './dropdown.js';
 import { isValidSelector } from '../selectors/selector-resolver.js';
 import { normalizeRule, validateRule } from '../storage/rule-model.js';
 
@@ -30,16 +31,16 @@ export function editRule(rule, { create = false } = {}) {
     const fields = {
       description: h('input', { class: 'input', id: 'edit-description', value: rule.description }),
       hostname: h('input', { class: 'input', id: 'edit-hostname', value: rule.hostname, placeholder: 'example.com', required: true, autocomplete: 'off' }),
-      includeSubdomains: h('input', { type: 'checkbox', id: 'edit-subdomains', checked: rule.includeSubdomains }),
-      pathMode: h(
-        'select',
-        { class: 'input', id: 'edit-path-mode' },
-        Object.entries(pathModeLabels()).map(([mode, label]) => h('option', { value: mode, text: label, selected: mode === rule.pathContext.mode })),
-      ),
+      includeSubdomains: h('input', { type: 'checkbox', class: 'switch', role: 'switch', id: 'edit-subdomains', checked: rule.includeSubdomains }),
+      pathMode: createDropdown({
+        id: 'edit-path-mode',
+        value: rule.pathContext.mode,
+        options: Object.entries(pathModeLabels()).map(([value, label]) => ({ value, label })),
+      }),
       pathValue: h('input', { class: 'input mono', id: 'edit-path-value', value: rule.pathContext.value, autocomplete: 'off' }),
       selector: h('input', { class: 'input mono', id: 'edit-selector', value: rule.selector, placeholder: '.cookie-banner', required: true, autocomplete: 'off', spellcheck: 'false' }),
       fallbacks: h('textarea', { class: 'input mono', id: 'edit-fallbacks', rows: '2', value: rule.fallbackSelectors.join('\n'), spellcheck: 'false' }),
-      enabled: h('input', { type: 'checkbox', id: 'edit-enabled', checked: rule.enabled }),
+      enabled: h('input', { type: 'checkbox', class: 'switch', role: 'switch', id: 'edit-enabled', checked: rule.enabled }),
     };
 
     const pathValueField = field(t('editPath'), fields.pathValue, 'edit-path-value');
@@ -57,23 +58,15 @@ export function editRule(rule, { create = false } = {}) {
       field(t('editHostname'), fields.hostname, 'edit-hostname', t('editHostnameTip')),
       field(t('editSelector'), fields.selector, 'edit-selector', t('editSelectorTip')),
       field(t('editDescription'), fields.description, 'edit-description', t('editDescriptionTip')),
-      h(
-        'div',
-        { class: 'form-row' },
-        field(t('editAppliesTo'), fields.pathMode, 'edit-path-mode', t('editAppliesToTip')),
-        pathValueField,
-      ),
+      field(t('editAppliesTo'), fields.pathMode, 'edit-path-mode', t('editAppliesToTip')),
+      pathValueField,
       field(t('editFallbacks'), fields.fallbacks, 'edit-fallbacks', t('editFallbacksTip')),
-      h(
-        'div',
-        { class: 'form-checks' },
-        h('label', { class: 'form-inline', title: t('editSubdomainsTip') }, fields.includeSubdomains, t('editSubdomains')),
-        h('label', { class: 'form-inline' }, fields.enabled, t('editEnabled')),
-      ),
+      field(t('editSubdomains'), fields.includeSubdomains, 'edit-subdomains', t('editSubdomainsTip')),
+      field(t('editEnabled'), fields.enabled, 'edit-enabled'),
       errorBox,
       h('div', { class: 'dialog-actions' }, cancelButton, saveButton),
     );
-    const dialog = h('dialog', { 'aria-label': title }, form);
+    const dialog = h('dialog', { class: 'dialog-form', 'aria-label': title }, form);
 
     const syncPathField = () => {
       const needsPath = fields.pathMode.value !== PATH_MODES.SITE;
@@ -108,10 +101,15 @@ export function editRule(rule, { create = false } = {}) {
   });
 }
 
-/** A labelled form row; `tooltip` adds a small "?" that explains the field on hover/focus. */
+/** One form row: the label on the left, the control on the right. `tooltip` explains the field on hover. */
 function field(labelText, control, id, tooltip) {
-  const info = tooltip ? h('span', { class: 'info', title: tooltip, tabindex: '0', 'aria-label': tooltip, text: '?' }) : null;
-  return h('div', { class: 'form-field' }, h('label', { for: id }, labelText, info), control, h('span', { class: 'hint' }));
+  return h(
+    'div',
+    { class: 'form-field' },
+    h('div', { class: 'form-label' }, h('label', { for: id, text: labelText, class: tooltip ? 'has-tip' : undefined, 'data-tip': tooltip || undefined })),
+    control,
+    h('span', { class: 'hint' }),
+  );
 }
 
 function readChanges(fields) {

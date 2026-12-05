@@ -1,102 +1,163 @@
 <!DOCTYPE html>
-<html lang="en" data-i18n-doc-title="optionsTitle">
+<html lang="en" data-i18n-doc-title="settingsTitle">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page Element Hider – Settings</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="../shared/tooltip.css" />
     <link rel="stylesheet" href="settings.css" />
   </head>
   <body>
-    <div class="page">
-      <header class="page-header">
-        <img src="../../assets/icons/icon48.png" alt="" width="40" height="40" />
-        <div class="page-heading">
-          <h1 data-i18n="settingsHeading">Settings</h1>
-          <p class="muted" id="summary"></p>
-        </div>
-        <label class="lang" data-i18n-title="settingsLanguageTip">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" /></svg>
-          <select id="language-select" class="select" data-i18n-aria-label="settingsLanguage"></select>
-        </label>
-        <label class="master" data-i18n-title="popupHidingTip">
-          <span class="master-label" data-i18n="popupHidingTitle">Hiding</span>
-          <input id="global-toggle" class="switch" type="checkbox" role="switch" data-i18n-aria-label="popupHidingTitle" />
-        </label>
-      </header>
+    <div class="layout is-booting" id="layout">
+      <div class="rail">
+        <aside class="sidebar" aria-label="Settings" data-i18n-aria-label="settingsHeading">
+          <div class="brand">
+            <img src="../../assets/icons/icon48.png" alt="" width="28" height="28" />
+            <div class="brand-text">
+              <strong data-i18n="settingsHeading">Settings</strong>
+              <span id="brand-sub">Page Element Hider</span>
+            </div>
+          </div>
 
-      <nav class="tabs" role="tablist">
-        <button class="tab" role="tab" id="tab-rules" data-tab="rules" aria-controls="panel-rules" type="button">
-          <span data-i18n="settingsTabRules">Rules</span><span id="rules-count" class="tab-count">0</span>
+          <label class="global-card" data-i18n-tip="globalSwitchTip">
+            <span class="nav-icon" id="global-icon" aria-hidden="true"></span>
+            <span class="global-text">
+              <span class="global-label" data-i18n="globalSwitchLabel">Extension</span>
+              <span class="global-state" id="global-state"></span>
+            </span>
+            <input id="global-toggle" class="switch" type="checkbox" role="switch" data-i18n-aria-label="globalSwitchLabel" />
+          </label>
+
+          <nav class="menu">
+            <div class="nav-group">
+              <span class="nav-title" data-i18n="navGroupManage">Manage</span>
+              <button class="nav-item" type="button" data-page="rules">
+                <span class="nav-icon" data-icon="list" aria-hidden="true"></span>
+                <span class="nav-label" data-i18n="settingsTabRules">Rules</span>
+                <span id="rules-count" class="nav-count">0</span>
+              </button>
+              <button class="nav-item" type="button" data-page="backup">
+                <span class="nav-icon" data-icon="archive" aria-hidden="true"></span>
+                <span class="nav-label" data-i18n="settingsTabBackup">Backup</span>
+              </button>
+            </div>
+            <div class="nav-group">
+              <span class="nav-title" data-i18n="navGroupExtension">Extension</span>
+              <button class="nav-item" type="button" data-page="hotkeys">
+                <span class="nav-icon" data-icon="keyboard" aria-hidden="true"></span>
+                <span class="nav-label" data-i18n="navHotkeys">Hotkeys</span>
+              </button>
+              <button class="nav-item" type="button" data-page="privacy">
+                <span class="nav-icon" data-icon="shield" aria-hidden="true"></span>
+                <span class="nav-label" data-i18n="aboutPrivacyTitle">Privacy</span>
+              </button>
+              <button class="nav-item" type="button" data-page="about">
+                <span class="nav-icon" data-icon="info" aria-hidden="true"></span>
+                <span class="nav-label" data-i18n="navAbout">About</span>
+              </button>
+            </div>
+          </nav>
+
+          <div class="sidebar-foot">
+            <div class="lang-field">
+              <label class="field-label" for="language-select" data-i18n="settingsLanguage">Language</label>
+              <div id="language-slot"></div>
+            </div>
+          </div>
+        </aside>
+
+        <button class="edge-toggle" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="layout">
+          <span data-icon="chevron-left" data-icon-size="14" data-icon-stroke="2.4" aria-hidden="true"></span>
         </button>
-        <button class="tab" role="tab" id="tab-backup" data-tab="backup" aria-controls="panel-backup" type="button" data-i18n="settingsTabBackup">Backup</button>
-        <button class="tab" role="tab" id="tab-about" data-tab="about" aria-controls="panel-about" type="button" data-i18n="settingsTabAbout">About</button>
-      </nav>
+      </div>
 
-      <section class="tabpanel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules">
-        <div class="rules-toolbar">
-          <input id="search" class="input search" type="search" placeholder="Search rules…" aria-label="Search rules" data-i18n-placeholder="optionsSearchPlaceholder" data-i18n-aria-label="optionsSearchLabel" />
-          <button id="add-rule" class="button button-primary" type="button" data-i18n-title="rulesAddTip">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-            <span data-i18n="rulesAdd">Add rule</span>
-          </button>
-        </div>
-        <div id="rule-list" aria-live="polite"></div>
-      </section>
+      <div class="content">
+        <header class="topbar">
+          <h1 id="page-title">Rules</h1>
+        </header>
 
-      <section class="tabpanel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
-        <div class="panel">
-          <div class="panel-row" data-i18n-title="backupExportTip">
-            <div class="panel-text">
-              <h2 data-i18n="backupExportTitle">Export</h2>
-              <p class="muted" data-i18n="backupExportDesc">Save rules to a file.</p>
+        <main>
+          <section class="page-panel" id="page-rules">
+            <div class="toolbar">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+                <input id="search" class="input" type="search" placeholder="Search rules…" aria-label="Search rules" data-i18n-placeholder="settingsSearchPlaceholder" data-i18n-aria-label="settingsSearchLabel" />
+              </div>
+              <button id="add-rule" class="button button-primary" type="button" data-i18n-tip="rulesAddTip">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                <span data-i18n="rulesAdd">Add rule</span>
+              </button>
             </div>
-            <button id="export-rules" class="button" type="button" data-i18n="backupExportButton">Export</button>
-          </div>
-          <div class="panel-row" data-i18n-title="backupImportTip">
-            <div class="panel-text">
-              <h2 data-i18n="backupImportTitle">Import</h2>
-              <p class="muted" data-i18n="backupImportDesc">Load rules from a file.</p>
-            </div>
-            <button id="import-rules" class="button" type="button" data-i18n="backupImportButton">Choose file…</button>
-            <input id="import-file" type="file" accept="application/json,.json" hidden />
-          </div>
-        </div>
+            <div id="rule-list" aria-live="polite"></div>
+          </section>
 
-        <h3 class="group-label danger-label" data-i18n="backupDangerLabel">Danger zone</h3>
-        <div class="panel panel-danger">
-          <div class="panel-row" data-i18n-title="backupDeleteTip">
-            <div class="panel-text">
-              <h2 data-i18n="backupDeleteTitle">Delete all rules</h2>
-              <p class="muted" data-i18n="backupDeleteDesc">This can't be undone.</p>
+          <section class="page-panel" id="page-backup" hidden>
+            <div class="panel">
+              <div class="panel-row">
+                <div class="panel-title">
+                  <h2 class="has-tip" data-i18n="backupExportTitle" data-i18n-tip="backupExportTip">Export</h2>
+                </div>
+                <button id="export-rules" class="button" type="button" data-i18n="backupExportButton" data-i18n-tip="backupExportTip">Export</button>
+              </div>
+              <div class="panel-row">
+                <div class="panel-title">
+                  <h2 class="has-tip" data-i18n="backupImportTitle" data-i18n-tip="backupImportTip">Import</h2>
+                </div>
+                <button id="import-rules" class="button" type="button" data-i18n="backupImportButton" data-i18n-tip="backupImportTip">Choose file…</button>
+                <input id="import-file" type="file" accept="application/json,.json" hidden />
+              </div>
             </div>
-            <button id="delete-all" class="button button-danger icon-only" type="button" data-i18n-title="backupDeleteTip" data-i18n-aria-label="backupDeleteTitle"></button>
-          </div>
-        </div>
-      </section>
 
-      <section class="tabpanel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
-        <div class="panel">
-          <div class="panel-row">
-            <div class="panel-text">
+            <h3 class="group-label" data-i18n="backupDangerLabel">Danger zone</h3>
+            <div class="panel panel-danger">
+              <div class="panel-row">
+                <div class="panel-title">
+                  <h2 class="has-tip" data-i18n="backupDeleteTitle" data-i18n-tip="backupDeleteTip">Delete all rules</h2>
+                </div>
+                <button id="delete-all" class="button button-danger icon-only" type="button" data-i18n-tip="backupDeleteTip" data-i18n-aria-label="backupDeleteTitle"></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-panel" id="page-hotkeys" hidden>
+            <div id="hotkey-table"></div>
+          </section>
+
+          <section class="page-panel" id="page-privacy" hidden>
+            <div class="panel">
+              <div class="panel-row">
+                <div class="panel-title">
+                  <h2 class="has-tip" data-i18n="aboutPrivacyDesc" data-i18n-tip="aboutPrivacyTip">Rules stay in this browser.</h2>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-panel" id="page-about" hidden>
+            <div class="about">
+              <img src="../../assets/icons/icon128.png" alt="" width="64" height="64" />
               <h2>Page Element Hider</h2>
-              <p class="muted" id="about-version"></p>
+              <p class="about-text" data-i18n="extDescription">Pick any element on a webpage and hide it on that site for good. Rules are stored locally.</p>
             </div>
-          </div>
-          <div class="panel-row" data-i18n-title="aboutShortcutTip">
-            <div class="panel-text">
-              <h2 data-i18n="aboutShortcutTitle">Shortcut</h2>
-              <p class="muted" data-i18n="aboutShortcutDesc">Pick element</p>
+
+            <div class="panel about-rows">
+              <a class="panel-row link-row" href="https://github.com/qalibqurbanov/page-element-hider" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="aboutRowSource">Source code</span>
+                <span class="row-value">GitHub <span data-icon="external" data-icon-size="14" aria-hidden="true"></span></span>
+              </a>
+              <a class="panel-row link-row" href="https://github.com/qalibqurbanov/page-element-hider#readme" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="aboutRowDocs">Documentation</span>
+                <span class="row-value">README <span data-icon="external" data-icon-size="14" aria-hidden="true"></span></span>
+              </a>
+              <a class="panel-row link-row" href="https://github.com/qalibqurbanov/page-element-hider/issues" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="aboutRowIssues">Report an issue</span>
+                <span class="row-value">GitHub Issues <span data-icon="external" data-icon-size="14" aria-hidden="true"></span></span>
+              </a>
             </div>
-            <kbd>Alt + Shift + H</kbd>
-          </div>
-          <div class="panel-row" data-i18n-title="aboutPrivacyTip">
-            <div class="panel-text">
-              <h2 data-i18n="aboutPrivacyTitle">Privacy</h2>
-              <p class="muted" data-i18n="aboutPrivacyDesc">Rules stay in this browser.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        </main>
+      </div>
     </div>
     <script type="module" src="settings.js"></script>
   </body>

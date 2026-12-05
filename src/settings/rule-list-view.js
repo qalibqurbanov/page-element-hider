@@ -1,31 +1,22 @@
 import { h, replaceChildren } from '../shared/dom-helpers.js';
 import { currentLanguage, t, tn } from '../shared/i18n.js';
 import { describePathContext } from '../shared/url-matcher.js';
-import { icon } from './icons.js';
+import { splitRuleName } from '../shared/rule-name.js';
+import { fillSiteIcon } from '../shared/site-icon.js';
+import { icon } from '../shared/icons.js';
 
-const NAME_SEPARATOR = ' — ';
-
-/**
- * Rules created by picking an element are named "<element label> — <visible text>"
- * (see buildDescription). Show the visible text as the title and the element label as a
- * small code chip, instead of one string joined by a dash. Names without that shape
- * (typed by the user) are shown as they are.
- */
+/** The visible text as the title, the element label as a small chip (see rule-name.js). */
 function renderTitle(rule) {
-  const name = rule.description;
-  const index = name.indexOf(NAME_SEPARATOR);
-  const label = index > 0 ? name.slice(0, index).trim() : '';
-  const content = index > 0 ? name.slice(index + NAME_SEPARATOR.length).trim() : '';
-
-  if (label && content) {
-    return h('p', { class: 'rule-title', title: name }, h('span', { class: 'rule-name', text: content }), h('code', { class: 'rule-tag', text: label }));
+  const { text, label } = splitRuleName(rule.description);
+  if (label) {
+    return h('p', { class: 'rule-title', 'data-tip': rule.description }, h('span', { class: 'rule-name', text }), h('code', { class: 'rule-tag', text: label }));
   }
-  return h('p', { class: 'rule-title', title: name || undefined }, h('span', { class: 'rule-name', text: name || t('listNoDescription') }));
+  return h('p', { class: 'rule-title', 'data-tip': rule.description || undefined }, h('span', { class: 'rule-name', text: text || t('listNoDescription') }));
 }
 
 /** Icon-only button; the tooltip doubles as the accessible name. */
 function iconButton(name, label, onClick, danger = false) {
-  return h('button', { class: `icon-btn${danger ? ' icon-btn-danger' : ''}`, type: 'button', title: label, 'aria-label': label, onClick }, icon(name));
+  return h('button', { class: `icon-btn${danger ? ' icon-btn-danger' : ''}`, type: 'button', 'data-tip': label, 'aria-label': label, onClick }, icon(name));
 }
 
 const DATE_SHORT = { dateStyle: 'medium' };
@@ -77,17 +68,22 @@ export class RuleListView {
   #renderSite(hostname, rules, isActive) {
     return h(
       'section',
-      { class: 'site-group' },
+      { class: 'group' },
       h(
         'header',
-        { class: 'site-header' },
-        h('h2', { class: 'site-title' }, hostname, h('span', { class: 'muted', text: tn('listRuleCount', rules.length) })),
+        { class: 'group-head' },
+        h(
+          'div',
+          { class: 'site-id' },
+          siteTile(hostname),
+          h('h2', { class: 'site-title' }, hostname, h('span', { class: 'site-count', text: tn('listRuleCount', rules.length) })),
+        ),
         h(
           'div',
           { class: 'site-controls' },
           h(
             'label',
-            { class: 'switch-row', title: t('listSiteActiveTip') },
+            { class: 'switch-row', 'data-tip': t('listSiteActiveTip') },
             h('input', {
               class: 'switch',
               type: 'checkbox',
@@ -124,13 +120,13 @@ export class RuleListView {
         'div',
         { class: 'rule-body' },
         renderTitle(rule),
-        h('p', { class: 'rule-meta', text: t('listMeta', scope, createdShort), title: t('listMetaTip', createdLong, rule.createdOnPath) }),
-        h('code', { class: 'rule-selector', text: rule.selector, title: rule.selector }),
+        h('p', { class: 'rule-meta', text: t('listMeta', scope, createdShort), 'data-tip': t('listMetaTip', createdLong, rule.createdOnPath) }),
+        h('code', { class: 'rule-selector', text: rule.selector, 'data-tip': rule.selector }),
         rule.fallbackSelectors.length > 0 &&
           h(
             'details',
             { class: 'rule-fallbacks' },
-            h('summary', { text: t('listFallbacks', rule.fallbackSelectors.length), title: t('listFallbacksTip') }),
+            h('summary', { text: t('listFallbacks', rule.fallbackSelectors.length), 'data-tip': t('listFallbacksTip') }),
             rule.fallbackSelectors.map((selector) => h('code', { text: selector })),
           ),
       ),
@@ -144,8 +140,14 @@ export class RuleListView {
   }
 }
 
+function siteTile(hostname) {
+  const tile = h('span', { class: 'site-tile', 'aria-hidden': 'true' });
+  fillSiteIcon(tile, hostname);
+  return tile;
+}
+
 function emptyState(title, text) {
-  return h('div', { class: 'empty' }, h('strong', { text: title }), h('p', { text }));
+  return h('div', { class: 'empty' }, h('span', { class: 'empty-art' }, icon('frame-slash', 28, 1.6)), h('strong', { text: title }), h('p', { text }));
 }
 
 /** @returns {[string, object[]][]} sorted by hostname */

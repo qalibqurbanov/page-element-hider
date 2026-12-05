@@ -19,7 +19,7 @@ export function confirmAction({ title, message, warning, confirmLabel, danger = 
 
     const dialog = h(
       'dialog',
-      { 'aria-labelledby': 'confirm-title' },
+      { class: 'dialog-confirm', 'aria-labelledby': 'confirm-title' },
       h('h2', { id: 'confirm-title', text: title }),
       h('p', { text: message }),
       warning && h('p', { class: 'warning', text: warning }),
