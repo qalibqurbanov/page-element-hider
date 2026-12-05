@@ -47,7 +47,7 @@
     }
   },
   "options_ui": {
-    "page": "src/options/options.html",
+    "page": "src/settings/settings.html",
     "open_in_tab": true
   },
   "commands": {
