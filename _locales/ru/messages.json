@@ -1,30 +1,274 @@
 {
+  "nameCookie": {
+    "message": "Уведомление о cookie"
+  },
+  "nameNewsletter": {
+    "message": "Подписка на рассылку"
+  },
+  "namePopup": {
+    "message": "Всплывающее окно"
+  },
+  "nameAd": {
+    "message": "Реклама"
+  },
+  "nameSidebar": {
+    "message": "Боковая панель"
+  },
+  "nameFooter": {
+    "message": "Подвал страницы"
+  },
+  "nameHeader": {
+    "message": "Шапка страницы"
+  },
+  "nameBreadcrumbs": {
+    "message": "Хлебные крошки"
+  },
+  "nameComments": {
+    "message": "Комментарии"
+  },
+  "nameShare": {
+    "message": "Кнопки «Поделиться»"
+  },
+  "nameSearch": {
+    "message": "Поиск"
+  },
+  "nameAccount": {
+    "message": "Аккаунт"
+  },
+  "nameChat": {
+    "message": "Виджет чата"
+  },
+  "nameRelated": {
+    "message": "Рекомендации"
+  },
+  "nameGallery": {
+    "message": "Галерея"
+  },
+  "nameVideo": {
+    "message": "Видео"
+  },
+  "nameNotification": {
+    "message": "Уведомление"
+  },
+  "nameBanner": {
+    "message": "Баннер"
+  },
+  "nameMenu": {
+    "message": "Меню"
+  },
+  "nameImage": {
+    "message": "Изображение"
+  },
+  "nameIcon": {
+    "message": "Значок"
+  },
+  "nameAudio": {
+    "message": "Аудио"
+  },
+  "nameEmbedded": {
+    "message": "Встроенное содержимое"
+  },
+  "nameButton": {
+    "message": "Кнопка"
+  },
+  "nameLink": {
+    "message": "Ссылка"
+  },
+  "nameInput": {
+    "message": "Поле ввода"
+  },
+  "nameForm": {
+    "message": "Форма"
+  },
+  "nameList": {
+    "message": "Список"
+  },
+  "nameTable": {
+    "message": "Таблица"
+  },
+  "nameSection": {
+    "message": "Раздел"
+  },
+  "nameArticle": {
+    "message": "Статья"
+  },
+  "nameHeading": {
+    "message": "Заголовок"
+  },
+  "nameText": {
+    "message": "Текст"
+  },
+  "nameElement": {
+    "message": "Элемент страницы"
+  },
+  "popupRemoveRule": {
+    "message": "Удалить правило"
+  },
+  "popupRemove": {
+    "message": "Удалить все"
+  },
+  "popupRemoveTip": {
+    "message": "Удаляет все правила этого сайта. Скрытые элементы снова появятся."
+  },
+  "popupRemoveAsk_one": {
+    "message": "Удалить $p1$ правило?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupRemoveAsk_few": {
+    "message": "Удалить $p1$ правила?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupRemoveAsk_many": {
+    "message": "Удалить $p1$ правил?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupRemoveAsk_other": {
+    "message": "Удалить $p1$ правила?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNoSiteHint": {
+    "message": "Откройте обычную веб-страницу, чтобы скрывать элементы."
+  },
+  "tipLabelExample": {
+    "message": "Пример"
+  },
+  "tipLabelShortcut": {
+    "message": "Сочетание"
+  },
+  "tipLabelTip": {
+    "message": "Совет"
+  },
+  "globalSwitchLabel": {
+    "message": "Расширение"
+  },
+  "globalStateOn": {
+    "message": "Включено"
+  },
+  "globalStateOff": {
+    "message": "Выключено"
+  },
+  "globalSwitchTip": {
+    "message": "Включает или выключает расширение целиком. Пока оно выключено, ни на одном сайте ничего не скрывается, и выбирать элементы нельзя. Ваши правила сохраняются и снова работают, как только вы включите расширение."
+  },
+  "aboutRowSource": {
+    "message": "Исходный код"
+  },
+  "aboutRowDocs": {
+    "message": "Документация"
+  },
+  "aboutRowIssues": {
+    "message": "Сообщить о проблеме"
+  },
+  "navAbout": {
+    "message": "О расширении"
+  },
+  "navGroupManage": {
+    "message": "Управление"
+  },
+  "navGroupExtension": {
+    "message": "Расширение"
+  },
+  "navHotkeys": {
+    "message": "Горячие клавиши"
+  },
+  "hotkeyColAction": {
+    "message": "Действие"
+  },
+  "hotkeyColKeys": {
+    "message": "Клавиши"
+  },
+  "hotkeyToggle": {
+    "message": "Выбрать элемент"
+  },
+  "hotkeyToggleTip": {
+    "message": "Начать или остановить выбор элемента на странице."
+  },
+  "hotkeyCancel": {
+    "message": "Остановить выбор"
+  },
+  "hotkeyCancelTip": {
+    "message": "Во время выбора: выйти из режима выбора."
+  },
+  "hotkeyParent": {
+    "message": "Выбрать родителя"
+  },
+  "hotkeyParentTip": {
+    "message": "Во время выбора: выделить элемент, в который вложен выделенный."
+  },
+  "hotkeyChild": {
+    "message": "Выбрать дочерний"
+  },
+  "hotkeyChildTip": {
+    "message": "Во время выбора: вернуться к элементу, из которого вы поднялись."
+  },
+  "hotkeyConfirm": {
+    "message": "Скрыть элемент"
+  },
+  "hotkeyConfirmTip": {
+    "message": "Во время выбора: скрыть выделенный элемент."
+  },
+  "hotkeyPress": {
+    "message": "Нажмите клавиши…"
+  },
+  "hotkeyChange": {
+    "message": "Изменить"
+  },
+  "hotkeyReset": {
+    "message": "Сбросить по умолчанию"
+  },
+  "hotkeyCancelEdit": {
+    "message": "Отмена"
+  },
+  "hotkeyResetAll": {
+    "message": "Восстановить по умолчанию"
+  },
+  "hotkeyErrModifier": {
+    "message": "Добавьте Ctrl, Alt или Win/⌘, чтобы не мешать вводу текста."
+  },
+  "hotkeyErrUsed": {
+    "message": "«$p1$» уже использует это сочетание.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hotkeyNote": {
+    "message": "Сочетания работают на веб-страницах. Клавиши выбора действуют только во время выбора элемента."
+  },
+  "sidebarCollapse": {
+    "message": "Свернуть"
+  },
+  "sidebarExpand": {
+    "message": "Развернуть"
+  },
   "extName": {
     "message": "Page Element Hider"
   },
   "extDescription": {
     "message": "Выберите элемент на странице и скройте его на этом сайте навсегда. Правила хранятся локально."
   },
-  "cmdToggleSelection": {
-    "message": "Начать или остановить выбор элемента"
-  },
   "badgeOff": {
     "message": "ВЫКЛ"
   },
-  "popupSectionExtension": {
-    "message": "Расширение"
-  },
   "popupSectionSite": {
     "message": "Этот сайт"
-  },
-  "popupHidingTitle": {
-    "message": "Скрытие"
-  },
-  "popupHidingSub": {
-    "message": "Все сайты"
-  },
-  "popupHidingTip": {
-    "message": "Выключите, чтобы показать все скрытые элементы на всех сайтах. Правила сохранятся."
   },
   "popupSiteTip": {
     "message": "Приостановить скрытие только на этом сайте. Правила сохранятся."
@@ -33,19 +277,21 @@
     "message": "Выбрать элемент"
   },
   "popupSelectTip": {
-    "message": "Затем щёлкните элемент на странице, чтобы скрыть его. Горячая клавиша: Alt+Shift+H."
+    "message": "Затем щёлкните элемент на странице, чтобы скрыть его.\n@shortcut $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "popupExitSelect": {
     "message": "Отменить выбор"
   },
   "popupNoSite": {
-    "message": "Нет сайта"
+    "message": "Это не сайт"
   },
   "popupOpenSettings": {
     "message": "Настройки"
-  },
-  "popupUnsupported": {
-    "message": "Недоступно на этой странице."
   },
   "popupReload": {
     "message": "Перезагрузите страницу и повторите."
@@ -53,7 +299,7 @@
   "popupError": {
     "message": "Что-то пошло не так. Откройте окно заново."
   },
-  "optionsTitle": {
+  "settingsTitle": {
     "message": "Page Element Hider – Настройки"
   },
   "settingsHeading": {
@@ -65,24 +311,10 @@
   "settingsLanguageTip": {
     "message": "Язык интерфейса расширения."
   },
-  "langAuto": {
-    "message": "Авто"
-  },
-  "optionsSummary": {
-    "message": "Правил: $p1$ · Сайтов: $p2$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "optionsSearchPlaceholder": {
+  "settingsSearchPlaceholder": {
     "message": "Поиск правил…"
   },
-  "optionsSearchLabel": {
+  "settingsSearchLabel": {
     "message": "Поиск правил"
   },
   "rulesAdd": {
@@ -97,14 +329,8 @@
   "settingsTabBackup": {
     "message": "Бэкап"
   },
-  "settingsTabAbout": {
-    "message": "О расширении"
-  },
   "backupExportTitle": {
     "message": "Экспорт"
-  },
-  "backupExportDesc": {
-    "message": "Сохранить правила в файл."
   },
   "backupExportTip": {
     "message": "Скачивает все правила в JSON-файл. Используйте как резервную копию или поделитесь им."
@@ -114,9 +340,6 @@
   },
   "backupImportTitle": {
     "message": "Импорт"
-  },
-  "backupImportDesc": {
-    "message": "Загрузить правила из файла."
   },
   "backupImportTip": {
     "message": "Добавляет правила из ранее сохранённого файла. Уже имеющиеся правила пропускаются."
@@ -130,28 +353,8 @@
   "backupDeleteTitle": {
     "message": "Удалить все правила"
   },
-  "backupDeleteDesc": {
-    "message": "Это нельзя отменить."
-  },
   "backupDeleteTip": {
-    "message": "Удаляет все правила на всех сайтах. Скрытые элементы снова появятся."
-  },
-  "aboutVersion": {
-    "message": "Версия $p1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "aboutShortcutTitle": {
-    "message": "Горячая клавиша"
-  },
-  "aboutShortcutDesc": {
-    "message": "Выбор элемента"
-  },
-  "aboutShortcutTip": {
-    "message": "Начинает или останавливает выбор элемента на текущей странице. Сочетание можно изменить в настройках быстрых клавиш браузера."
+    "message": "Удаляет все правила на всех сайтах, скрытые элементы снова появятся. Это нельзя отменить."
   },
   "aboutPrivacyTitle": {
     "message": "Конфиденциальность"
@@ -160,7 +363,7 @@
     "message": "Правила остаются в браузере."
   },
   "aboutPrivacyTip": {
-    "message": "Ничего не отправляется наружу. Правила хранятся только в вашем браузере."
+    "message": "Правила хранятся только в вашем браузере и никуда не загружаются. Значки сайтов загружаются с самих сайтов."
   },
   "transferImportTitle": {
     "message": "Импорт завершён"
@@ -325,12 +528,7 @@
     }
   },
   "deleteAllWarning": {
-    "message": "Это нельзя отменить. Чтобы просто приостановить, выключите «$p1$».",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
+    "message": "Это нельзя отменить. Чтобы просто приостановить, выключите расширение."
   },
   "deleteAllConfirm": {
     "message": "Удалить все"
@@ -477,13 +675,13 @@
     "message": "Сайт"
   },
   "editHostnameTip": {
-    "message": "Правило работает только на этом сайте. Пример: example.com"
+    "message": "Правило работает только на этом сайте.\n@example example.com"
   },
   "editSubdomains": {
     "message": "Включая поддомены"
   },
   "editSubdomainsTip": {
-    "message": "Применять и на поддоменах, например blog.example.com."
+    "message": "Правило действует и на поддоменах этого сайта.\n@example blog.example.com"
   },
   "editAppliesTo": {
     "message": "Страницы"
@@ -513,7 +711,7 @@
     "message": "Селектор"
   },
   "editSelectorTip": {
-    "message": "CSS-селектор скрываемого элемента, например .banner или #ad. Совет: «Выбрать элемент» в окне расширения создаст его автоматически. « >>> » — вход в shadow root."
+    "message": "CSS-селектор элемента, который нужно скрыть.\n@example .cookie-banner\n@example #promo\n@tip Проще: нажмите «Выбрать элемент» в окне расширения. Чтобы заглянуть внутрь shadow root, разделяйте части знаками >>>."
   },
   "editFallbacks": {
     "message": "Запасные"
@@ -642,6 +840,11 @@
     "message": "Щёлкните элемент, чтобы скрыть его"
   },
   "bannerCancel": {
-    "message": "Отмена (Esc)"
+    "message": "Отмена ($p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

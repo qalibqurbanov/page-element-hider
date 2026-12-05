@@ -1,30 +1,258 @@
 {
+  "nameCookie": {
+    "message": "Kuki bildirişi"
+  },
+  "nameNewsletter": {
+    "message": "Xəbər bülleteni abunəliyi"
+  },
+  "namePopup": {
+    "message": "Açılan pəncərə"
+  },
+  "nameAd": {
+    "message": "Reklam"
+  },
+  "nameSidebar": {
+    "message": "Yan panel"
+  },
+  "nameFooter": {
+    "message": "Səhifə altlığı"
+  },
+  "nameHeader": {
+    "message": "Səhifə başlığı"
+  },
+  "nameBreadcrumbs": {
+    "message": "Naviqasiya yolu"
+  },
+  "nameComments": {
+    "message": "Şərhlər"
+  },
+  "nameShare": {
+    "message": "Paylaşma düymələri"
+  },
+  "nameSearch": {
+    "message": "Axtarış"
+  },
+  "nameAccount": {
+    "message": "Hesab"
+  },
+  "nameChat": {
+    "message": "Çat vidceti"
+  },
+  "nameRelated": {
+    "message": "Tövsiyələr"
+  },
+  "nameGallery": {
+    "message": "Qalereya"
+  },
+  "nameVideo": {
+    "message": "Video"
+  },
+  "nameNotification": {
+    "message": "Bildiriş"
+  },
+  "nameBanner": {
+    "message": "Banner"
+  },
+  "nameMenu": {
+    "message": "Menyu"
+  },
+  "nameImage": {
+    "message": "Şəkil"
+  },
+  "nameIcon": {
+    "message": "İkon"
+  },
+  "nameAudio": {
+    "message": "Audio"
+  },
+  "nameEmbedded": {
+    "message": "Quraşdırılmış məzmun"
+  },
+  "nameButton": {
+    "message": "Düymə"
+  },
+  "nameLink": {
+    "message": "Keçid"
+  },
+  "nameInput": {
+    "message": "Daxiletmə sahəsi"
+  },
+  "nameForm": {
+    "message": "Forma"
+  },
+  "nameList": {
+    "message": "Siyahı"
+  },
+  "nameTable": {
+    "message": "Cədvəl"
+  },
+  "nameSection": {
+    "message": "Bölmə"
+  },
+  "nameArticle": {
+    "message": "Məqalə"
+  },
+  "nameHeading": {
+    "message": "Başlıq"
+  },
+  "nameText": {
+    "message": "Mətn"
+  },
+  "nameElement": {
+    "message": "Səhifə elementi"
+  },
+  "popupRemoveRule": {
+    "message": "Qaydanı sil"
+  },
+  "popupRemove": {
+    "message": "Hamısını sil"
+  },
+  "popupRemoveTip": {
+    "message": "Bu saytın bütün qaydalarını silir. Gizli elementlər yenidən görünəcək."
+  },
+  "popupRemoveAsk_one": {
+    "message": "$p1$ qayda silinsin?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupRemoveAsk_other": {
+    "message": "$p1$ qayda silinsin?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNoSiteHint": {
+    "message": "Elementləri gizlətmək üçün adi veb səhifə açın."
+  },
+  "tipLabelExample": {
+    "message": "Nümunə"
+  },
+  "tipLabelShortcut": {
+    "message": "Qısa yol"
+  },
+  "tipLabelTip": {
+    "message": "Məsləhət"
+  },
+  "globalSwitchLabel": {
+    "message": "Genişlənmə"
+  },
+  "globalStateOn": {
+    "message": "Aktiv"
+  },
+  "globalStateOff": {
+    "message": "Söndürülüb"
+  },
+  "globalSwitchTip": {
+    "message": "Genişlənməni tamamilə aktiv və ya söndürür. Söndürülü olduqda heç bir saytda heç nə gizlədilmir və element seçmək olmur. Qaydalarınız saxlanılır və yenidən aktiv etdikdə dərhal işləyir."
+  },
+  "aboutRowSource": {
+    "message": "Mənbə kodu"
+  },
+  "aboutRowDocs": {
+    "message": "Sənədlər"
+  },
+  "aboutRowIssues": {
+    "message": "Problem bildir"
+  },
+  "navAbout": {
+    "message": "Haqqında"
+  },
+  "navGroupManage": {
+    "message": "İdarəetmə"
+  },
+  "navGroupExtension": {
+    "message": "Genişlənmə"
+  },
+  "navHotkeys": {
+    "message": "Qısa yollar"
+  },
+  "hotkeyColAction": {
+    "message": "Əməliyyat"
+  },
+  "hotkeyColKeys": {
+    "message": "Düymələr"
+  },
+  "hotkeyToggle": {
+    "message": "Element seç"
+  },
+  "hotkeyToggleTip": {
+    "message": "Səhifədə element seçməyi başlat və ya dayandır."
+  },
+  "hotkeyCancel": {
+    "message": "Seçimi dayandır"
+  },
+  "hotkeyCancelTip": {
+    "message": "Seçim zamanı: seçim rejimindən çıx."
+  },
+  "hotkeyParent": {
+    "message": "Üst elementi seç"
+  },
+  "hotkeyParentTip": {
+    "message": "Seçim zamanı: vurğulanmış elementi əhatə edən elementi seç."
+  },
+  "hotkeyChild": {
+    "message": "Alt elementi seç"
+  },
+  "hotkeyChildTip": {
+    "message": "Seçim zamanı: əvvəlki elementə qayıt."
+  },
+  "hotkeyConfirm": {
+    "message": "Elementi gizlət"
+  },
+  "hotkeyConfirmTip": {
+    "message": "Seçim zamanı: vurğulanmış elementi gizlət."
+  },
+  "hotkeyPress": {
+    "message": "Düymələri basın…"
+  },
+  "hotkeyChange": {
+    "message": "Dəyiş"
+  },
+  "hotkeyReset": {
+    "message": "Susmaya görə sıfırla"
+  },
+  "hotkeyCancelEdit": {
+    "message": "Ləğv et"
+  },
+  "hotkeyResetAll": {
+    "message": "Susmaya görə bərpa et"
+  },
+  "hotkeyErrModifier": {
+    "message": "Yazıya mane olmasın deyə Ctrl, Alt və ya Win/⌘ əlavə edin."
+  },
+  "hotkeyErrUsed": {
+    "message": "\"$p1$\" bu düymələrdən artıq istifadə edir.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hotkeyNote": {
+    "message": "Qısa yollar veb səhifələrdə işləyir. Seçim düymələri yalnız element seçərkən keçərlidir."
+  },
+  "sidebarCollapse": {
+    "message": "Yığ"
+  },
+  "sidebarExpand": {
+    "message": "Genişlət"
+  },
   "extName": {
     "message": "Page Element Hider"
   },
   "extDescription": {
     "message": "Səhifədən element seçin və həmin saytda həmişəlik gizlədin. Qaydalar lokal saxlanılır."
   },
-  "cmdToggleSelection": {
-    "message": "Element seçməyi başlat və ya dayandır"
-  },
   "badgeOff": {
     "message": "SÖN"
   },
-  "popupSectionExtension": {
-    "message": "Genişlənmə"
-  },
   "popupSectionSite": {
     "message": "Bu sayt"
-  },
-  "popupHidingTitle": {
-    "message": "Gizlətmə"
-  },
-  "popupHidingSub": {
-    "message": "Bütün saytlar"
-  },
-  "popupHidingTip": {
-    "message": "Bütün saytlarda gizli elementləri göstərmək üçün söndürün. Qaydalar saxlanılır."
   },
   "popupSiteTip": {
     "message": "Gizlətməni yalnız bu saytda dayandırın. Qaydalar saxlanılır."
@@ -33,19 +261,21 @@
     "message": "Element seç"
   },
   "popupSelectTip": {
-    "message": "Sonra gizlətmək üçün səhifədə elementə klikləyin. Qısa yol: Alt+Shift+H."
+    "message": "Sonra gizlətmək üçün səhifədə elementə klikləyin.\n@shortcut $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "popupExitSelect": {
     "message": "Seçimi dayandır"
   },
   "popupNoSite": {
-    "message": "Sayt yoxdur"
+    "message": "Bu sayt deyil"
   },
   "popupOpenSettings": {
     "message": "Parametrlər"
-  },
-  "popupUnsupported": {
-    "message": "Bu səhifədə əlçatan deyil."
   },
   "popupReload": {
     "message": "Səhifəni yeniləyin və yenidən cəhd edin."
@@ -53,7 +283,7 @@
   "popupError": {
     "message": "Nə isə səhv getdi. Pəncərəni yenidən açın."
   },
-  "optionsTitle": {
+  "settingsTitle": {
     "message": "Page Element Hider – Parametrlər"
   },
   "settingsHeading": {
@@ -65,24 +295,10 @@
   "settingsLanguageTip": {
     "message": "Genişlənmənin dili."
   },
-  "langAuto": {
-    "message": "Avto"
-  },
-  "optionsSummary": {
-    "message": "Qaydalar: $p1$ · Saytlar: $p2$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "optionsSearchPlaceholder": {
+  "settingsSearchPlaceholder": {
     "message": "Qaydalarda axtar…"
   },
-  "optionsSearchLabel": {
+  "settingsSearchLabel": {
     "message": "Qaydalarda axtar"
   },
   "rulesAdd": {
@@ -97,14 +313,8 @@
   "settingsTabBackup": {
     "message": "Ehtiyat"
   },
-  "settingsTabAbout": {
-    "message": "Haqqında"
-  },
   "backupExportTitle": {
     "message": "İxrac"
-  },
-  "backupExportDesc": {
-    "message": "Qaydaları fayla yaz."
   },
   "backupExportTip": {
     "message": "Bütün qaydaları JSON faylı kimi yükləyir. Ehtiyat nüsxə kimi saxlayın və ya paylaşın."
@@ -114,9 +324,6 @@
   },
   "backupImportTitle": {
     "message": "İdxal"
-  },
-  "backupImportDesc": {
-    "message": "Fayldan qaydaları yüklə."
   },
   "backupImportTip": {
     "message": "Əvvəl saxlanmış fayldan qaydalar əlavə edir. Artıq olanlar keçilir."
@@ -130,28 +337,8 @@
   "backupDeleteTitle": {
     "message": "Bütün qaydaları sil"
   },
-  "backupDeleteDesc": {
-    "message": "Geri qaytarmaq olmaz."
-  },
   "backupDeleteTip": {
-    "message": "Bütün saytlardakı bütün qaydaları silir. Gizli elementlər yenidən görünəcək."
-  },
-  "aboutVersion": {
-    "message": "Versiya $p1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "aboutShortcutTitle": {
-    "message": "Qısa yol"
-  },
-  "aboutShortcutDesc": {
-    "message": "Element seçimi"
-  },
-  "aboutShortcutTip": {
-    "message": "Cari səhifədə element seçimini başladır və ya dayandırır. Düymələri brauzerin qısa yol parametrlərində dəyişə bilərsiniz."
+    "message": "Bütün saytlardakı bütün qaydaları silir, gizli elementlər yenidən görünəcək. Geri qaytarmaq olmaz."
   },
   "aboutPrivacyTitle": {
     "message": "Məxfilik"
@@ -160,7 +347,7 @@
     "message": "Qaydalar brauzerdə qalır."
   },
   "aboutPrivacyTip": {
-    "message": "Heç nə kənara göndərilmir. Qaydalar yalnız brauzerinizdə saxlanılır."
+    "message": "Qaydalar yalnız brauzerinizdə saxlanılır və heç yerə yüklənmir. Sayt ikonları saytların özündən yüklənir."
   },
   "transferImportTitle": {
     "message": "İdxal tamamlandı"
@@ -287,12 +474,7 @@
     }
   },
   "deleteAllWarning": {
-    "message": "Geri qaytarmaq olmaz. Sadəcə dayandırmaq üçün \"$p1$\" açarını söndürün.",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
+    "message": "Geri qaytarmaq olmaz. Sadəcə dayandırmaq üçün genişlənməni söndürün."
   },
   "deleteAllConfirm": {
     "message": "Hamısını sil"
@@ -423,13 +605,13 @@
     "message": "Sayt"
   },
   "editHostnameTip": {
-    "message": "Qayda yalnız bu saytda işləyir. Nümunə: example.com"
+    "message": "Qayda yalnız bu saytda işləyir.\n@example example.com"
   },
   "editSubdomains": {
     "message": "Alt domenlər daxil"
   },
   "editSubdomainsTip": {
-    "message": "Alt domenlərdə də tətbiq et, məs., blog.example.com."
+    "message": "Qayda bu saytın alt domenlərində də işləyir.\n@example blog.example.com"
   },
   "editAppliesTo": {
     "message": "Səhifələr"
@@ -459,7 +641,7 @@
     "message": "Selektor"
   },
   "editSelectorTip": {
-    "message": "Gizlədiləcək elementin CSS selektoru, məs. .banner və ya #ad. Məsləhət: açılan pəncərədə \"Element seç\" onu avtomatik yaradır. \" >>> \" shadow root-a daxil olur."
+    "message": "Gizlədiləcək elementin CSS selektoru.\n@example .cookie-banner\n@example #promo\n@tip Daha asan: açılan pəncərədə \"Element seç\" düyməsini basın. Shadow root daxilinə keçmək üçün hissələri >>> ilə ayırın."
   },
   "editFallbacks": {
     "message": "Ehtiyatlar"
@@ -572,6 +754,11 @@
     "message": "Gizlətmək üçün elementə klikləyin"
   },
   "bannerCancel": {
-    "message": "Ləğv et (Esc)"
+    "message": "Ləğv et ($p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

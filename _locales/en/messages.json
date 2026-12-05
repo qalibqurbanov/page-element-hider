@@ -1,30 +1,258 @@
 {
+  "nameCookie": {
+    "message": "Cookie notice"
+  },
+  "nameNewsletter": {
+    "message": "Newsletter signup"
+  },
+  "namePopup": {
+    "message": "Pop-up"
+  },
+  "nameAd": {
+    "message": "Advertisement"
+  },
+  "nameSidebar": {
+    "message": "Sidebar"
+  },
+  "nameFooter": {
+    "message": "Footer"
+  },
+  "nameHeader": {
+    "message": "Header"
+  },
+  "nameBreadcrumbs": {
+    "message": "Breadcrumbs"
+  },
+  "nameComments": {
+    "message": "Comments"
+  },
+  "nameShare": {
+    "message": "Share buttons"
+  },
+  "nameSearch": {
+    "message": "Search"
+  },
+  "nameAccount": {
+    "message": "Account"
+  },
+  "nameChat": {
+    "message": "Chat widget"
+  },
+  "nameRelated": {
+    "message": "Recommendations"
+  },
+  "nameGallery": {
+    "message": "Gallery"
+  },
+  "nameVideo": {
+    "message": "Video"
+  },
+  "nameNotification": {
+    "message": "Notification"
+  },
+  "nameBanner": {
+    "message": "Banner"
+  },
+  "nameMenu": {
+    "message": "Menu"
+  },
+  "nameImage": {
+    "message": "Image"
+  },
+  "nameIcon": {
+    "message": "Icon"
+  },
+  "nameAudio": {
+    "message": "Audio"
+  },
+  "nameEmbedded": {
+    "message": "Embedded content"
+  },
+  "nameButton": {
+    "message": "Button"
+  },
+  "nameLink": {
+    "message": "Link"
+  },
+  "nameInput": {
+    "message": "Input field"
+  },
+  "nameForm": {
+    "message": "Form"
+  },
+  "nameList": {
+    "message": "List"
+  },
+  "nameTable": {
+    "message": "Table"
+  },
+  "nameSection": {
+    "message": "Section"
+  },
+  "nameArticle": {
+    "message": "Article"
+  },
+  "nameHeading": {
+    "message": "Heading"
+  },
+  "nameText": {
+    "message": "Text"
+  },
+  "nameElement": {
+    "message": "Page element"
+  },
+  "popupRemoveRule": {
+    "message": "Remove rule"
+  },
+  "popupRemove": {
+    "message": "Remove all"
+  },
+  "popupRemoveTip": {
+    "message": "Deletes every rule saved for this site. Hidden elements will show again."
+  },
+  "popupRemoveAsk_one": {
+    "message": "Remove $p1$ rule?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupRemoveAsk_other": {
+    "message": "Remove $p1$ rules?",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNoSiteHint": {
+    "message": "Open a regular web page to hide elements."
+  },
+  "tipLabelExample": {
+    "message": "Example"
+  },
+  "tipLabelShortcut": {
+    "message": "Shortcut"
+  },
+  "tipLabelTip": {
+    "message": "Tip"
+  },
+  "globalSwitchLabel": {
+    "message": "Extension"
+  },
+  "globalStateOn": {
+    "message": "On"
+  },
+  "globalStateOff": {
+    "message": "Off"
+  },
+  "globalSwitchTip": {
+    "message": "Turns the whole extension on or off. While it is off, nothing is hidden on any website and you can't pick elements. Your rules stay saved and work again as soon as you turn it back on."
+  },
+  "aboutRowSource": {
+    "message": "Source code"
+  },
+  "aboutRowDocs": {
+    "message": "Documentation"
+  },
+  "aboutRowIssues": {
+    "message": "Report an issue"
+  },
+  "navAbout": {
+    "message": "About"
+  },
+  "navGroupManage": {
+    "message": "Manage"
+  },
+  "navGroupExtension": {
+    "message": "Extension"
+  },
+  "navHotkeys": {
+    "message": "Hotkeys"
+  },
+  "hotkeyColAction": {
+    "message": "Action"
+  },
+  "hotkeyColKeys": {
+    "message": "Keys"
+  },
+  "hotkeyToggle": {
+    "message": "Pick element"
+  },
+  "hotkeyToggleTip": {
+    "message": "Start or stop picking an element on the page."
+  },
+  "hotkeyCancel": {
+    "message": "Stop picking"
+  },
+  "hotkeyCancelTip": {
+    "message": "While picking: leave picking mode."
+  },
+  "hotkeyParent": {
+    "message": "Select parent"
+  },
+  "hotkeyParentTip": {
+    "message": "While picking: select the element around the highlighted one."
+  },
+  "hotkeyChild": {
+    "message": "Select child"
+  },
+  "hotkeyChildTip": {
+    "message": "While picking: go back to the element you came from."
+  },
+  "hotkeyConfirm": {
+    "message": "Hide element"
+  },
+  "hotkeyConfirmTip": {
+    "message": "While picking: hide the highlighted element."
+  },
+  "hotkeyPress": {
+    "message": "Press keys…"
+  },
+  "hotkeyChange": {
+    "message": "Change"
+  },
+  "hotkeyReset": {
+    "message": "Reset to default"
+  },
+  "hotkeyCancelEdit": {
+    "message": "Cancel"
+  },
+  "hotkeyResetAll": {
+    "message": "Restore defaults"
+  },
+  "hotkeyErrModifier": {
+    "message": "Add Ctrl, Alt or Win/⌘ so it doesn't clash with typing."
+  },
+  "hotkeyErrUsed": {
+    "message": "\"$p1$\" already uses these keys.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "hotkeyNote": {
+    "message": "Shortcuts work on web pages. Picking keys apply only while you pick an element."
+  },
+  "sidebarCollapse": {
+    "message": "Collapse"
+  },
+  "sidebarExpand": {
+    "message": "Expand"
+  },
   "extName": {
     "message": "Page Element Hider"
   },
   "extDescription": {
     "message": "Pick any element on a webpage and hide it on that site for good. Rules are stored locally."
   },
-  "cmdToggleSelection": {
-    "message": "Start or stop picking an element"
-  },
   "badgeOff": {
     "message": "OFF"
   },
-  "popupSectionExtension": {
-    "message": "Extension"
-  },
   "popupSectionSite": {
     "message": "This site"
-  },
-  "popupHidingTitle": {
-    "message": "Hiding"
-  },
-  "popupHidingSub": {
-    "message": "All sites"
-  },
-  "popupHidingTip": {
-    "message": "Turn off to show every hidden element on every site. Your rules are kept."
   },
   "popupSiteTip": {
     "message": "Pause hiding on this site only. Your rules are kept."
@@ -33,19 +261,21 @@
     "message": "Pick element"
   },
   "popupSelectTip": {
-    "message": "Then click an element on the page to hide it. Shortcut: Alt+Shift+H."
+    "message": "Then click an element on the page to hide it.\n@shortcut $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   },
   "popupExitSelect": {
     "message": "Stop picking"
   },
   "popupNoSite": {
-    "message": "No site"
+    "message": "Not a website"
   },
   "popupOpenSettings": {
     "message": "Settings"
-  },
-  "popupUnsupported": {
-    "message": "Not available on this page."
   },
   "popupReload": {
     "message": "Reload this page, then try again."
@@ -53,7 +283,7 @@
   "popupError": {
     "message": "Something went wrong. Reopen the popup."
   },
-  "optionsTitle": {
+  "settingsTitle": {
     "message": "Page Element Hider – Settings"
   },
   "settingsHeading": {
@@ -65,24 +295,10 @@
   "settingsLanguageTip": {
     "message": "Language of this extension."
   },
-  "langAuto": {
-    "message": "Auto"
-  },
-  "optionsSummary": {
-    "message": "Rules: $p1$ · Sites: $p2$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      },
-      "p2": {
-        "content": "$2"
-      }
-    }
-  },
-  "optionsSearchPlaceholder": {
+  "settingsSearchPlaceholder": {
     "message": "Search rules…"
   },
-  "optionsSearchLabel": {
+  "settingsSearchLabel": {
     "message": "Search rules"
   },
   "rulesAdd": {
@@ -97,14 +313,8 @@
   "settingsTabBackup": {
     "message": "Backup"
   },
-  "settingsTabAbout": {
-    "message": "About"
-  },
   "backupExportTitle": {
     "message": "Export"
-  },
-  "backupExportDesc": {
-    "message": "Save rules to a file."
   },
   "backupExportTip": {
     "message": "Downloads all your rules as a JSON file. Keep it as a backup or share it."
@@ -114,9 +324,6 @@
   },
   "backupImportTitle": {
     "message": "Import"
-  },
-  "backupImportDesc": {
-    "message": "Load rules from a file."
   },
   "backupImportTip": {
     "message": "Adds rules from a file you saved earlier. Rules you already have are skipped."
@@ -130,28 +337,8 @@
   "backupDeleteTitle": {
     "message": "Delete all rules"
   },
-  "backupDeleteDesc": {
-    "message": "This can't be undone."
-  },
   "backupDeleteTip": {
-    "message": "Removes every rule on every site. Hidden elements will show again."
-  },
-  "aboutVersion": {
-    "message": "Version $p1$",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
-  "aboutShortcutTitle": {
-    "message": "Shortcut"
-  },
-  "aboutShortcutDesc": {
-    "message": "Pick element"
-  },
-  "aboutShortcutTip": {
-    "message": "Starts or stops picking an element on the current page. You can change the keys in your browser's shortcut settings."
+    "message": "Removes every rule on every site and shows hidden elements again. This can't be undone."
   },
   "aboutPrivacyTitle": {
     "message": "Privacy"
@@ -160,7 +347,7 @@
     "message": "Rules stay in this browser."
   },
   "aboutPrivacyTip": {
-    "message": "Nothing is sent anywhere. Rules are saved only in your browser."
+    "message": "Rules are saved only in your browser and never uploaded. Site icons are loaded from each site itself."
   },
   "transferImportTitle": {
     "message": "Import done"
@@ -287,12 +474,7 @@
     }
   },
   "deleteAllWarning": {
-    "message": "This can't be undone. To pause instead, switch off \"$p1$\".",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
+    "message": "This can't be undone. To pause instead, turn the extension off."
   },
   "deleteAllConfirm": {
     "message": "Delete all"
@@ -423,13 +605,13 @@
     "message": "Site"
   },
   "editHostnameTip": {
-    "message": "The rule works only on this site. Example: example.com"
+    "message": "The rule works only on this site.\n@example example.com"
   },
   "editSubdomains": {
     "message": "Include subdomains"
   },
   "editSubdomainsTip": {
-    "message": "Also apply on subdomains, e.g. blog.example.com."
+    "message": "The rule also works on subdomains of this site.\n@example blog.example.com"
   },
   "editAppliesTo": {
     "message": "Pages"
@@ -459,7 +641,7 @@
     "message": "Selector"
   },
   "editSelectorTip": {
-    "message": "CSS selector of the element to hide, e.g. .banner or #ad. Tip: \"Pick element\" in the popup creates one for you. Use \" >>> \" to enter a shadow root."
+    "message": "CSS selector of the element to hide.\n@example .cookie-banner\n@example #promo\n@tip Easier: use \"Pick element\" in the popup. To reach inside a shadow root, separate the parts with >>>."
   },
   "editFallbacks": {
     "message": "Fallbacks"
@@ -572,6 +754,11 @@
     "message": "Click an element to hide it"
   },
   "bannerCancel": {
-    "message": "Cancel (Esc)"
+    "message": "Cancel ($p1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }
