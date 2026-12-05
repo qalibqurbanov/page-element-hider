@@ -92,8 +92,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid #3b82f6; outline-
 }
 .peh-title { margin: 0 0 6px; font-size: 18px; font-weight: 650; line-height: 1.3; }
 .peh-text { margin: 0 0 12px; color: var(--peh-muted); }
+.peh-field { display: block; margin: 0 0 8px; }
+.peh-field-label { display: block; margin: 0 0 4px; color: var(--peh-muted); font-size: 12.5px; font-weight: 550; }
+.peh-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--peh-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--peh-text);
+  font: inherit;
+}
+.peh-input:focus { outline: 2px solid var(--peh-accent); outline-offset: 1px; }
 .peh-element {
   margin: 0 0 12px;
+  color: var(--peh-muted);
   padding: 8px 10px;
   border-radius: 8px;
   background: var(--peh-code-bg);

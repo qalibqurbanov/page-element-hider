@@ -1,6 +1,7 @@
 import { DEFAULT_PATH_CONTEXT, PATH_MODES, SELECTOR_LIMITS } from '../shared/constants.js';
 import { t } from '../shared/i18n.js';
 import { buildDescription, buildFingerprint, buildLabel } from '../selectors/element-description.js';
+import { describeElement } from '../selectors/element-name.js';
 import { generateSelectors } from '../selectors/selector-generator.js';
 import { queryAllBySelector } from '../selectors/selector-resolver.js';
 import { createRule } from '../storage/rule-model.js';
@@ -44,6 +45,7 @@ export class HideFlow {
 
       const answer = await this.#bridge.requestConfirmation({
         label: buildLabel(element),
+        name: describeElement(element),
         hostname: this.#page.hostname,
         scopeNote: describeScope({
           hostname: this.#page.hostname,
@@ -57,7 +59,7 @@ export class HideFlow {
       this.#highlighter.clear();
       if (!answer.confirmed) return HIDE_OUTCOME.CANCELLED;
 
-      const rule = this.#buildRule(element, candidates, group, answer.hideSimilar && similar.length > 0);
+      const rule = this.#buildRule(element, candidates, group, answer.hideSimilar && similar.length > 0, answer.name);
       await this.#ruleStore.add(rule);
       this.#bridge.showToast({ message: t('hideToastHidden'), withUndo: true });
       return HIDE_OUTCOME.HIDDEN;
@@ -69,7 +71,7 @@ export class HideFlow {
     }
   }
 
-  #buildRule(element, candidates, group, hideSimilar) {
+  #buildRule(element, candidates, group, hideSimilar, name) {
     const uniqueSelectors = candidates.map((candidate) => candidate.selector);
     const [selector, ...fallbackSelectors] = hideSimilar ? [group.selector, ...uniqueSelectors] : uniqueSelectors;
 
@@ -85,7 +87,7 @@ export class HideFlow {
       selector,
       fallbackSelectors,
       fingerprint: buildFingerprint(element),
-      description: buildDescription(element),
+      description: buildDescription(element, name),
     });
   }
 }

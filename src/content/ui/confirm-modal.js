@@ -26,7 +26,7 @@ export class ConfirmModal {
 
   /**
    * @param {{ label: string, hostname: string, scopeNote: string, similarCount: number, similarPrechecked: boolean }} request
-   * @returns {Promise<{ confirmed: boolean, hideSimilar: boolean }>}
+   * @returns {Promise<{ confirmed: boolean, hideSimilar: boolean, name: string }>}
    */
   open(request) {
     this.close(); // never stack two dialogs
@@ -34,6 +34,7 @@ export class ConfirmModal {
     return new Promise((resolve) => {
       const previouslyFocused = document.activeElement;
       const hideSimilarInput = h('input', { type: 'checkbox', checked: request.similarPrechecked });
+      const nameInput = h('input', { class: 'peh-input', type: 'text', value: request.name ?? '', maxlength: '120', autocomplete: 'off', 'aria-label': t('editDescription') });
       const cancelButton = h('button', { class: 'peh-button', type: 'button', text: t('dialogCancel') });
       const confirmButton = h('button', { class: 'peh-button peh-button-primary', type: 'button', text: t('modalConfirm') });
 
@@ -45,6 +46,7 @@ export class ConfirmModal {
           { class: 'peh-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'peh-title' },
           h('h2', { class: 'peh-title', id: 'peh-title', text: t('modalTitle') }),
           h('p', { class: 'peh-text', text: t('modalText', request.hostname) }),
+          h('label', { class: 'peh-field' }, h('span', { class: 'peh-field-label', text: t('editDescription') }), nameInput),
           h('p', { class: 'peh-element', text: request.label }),
           h('p', { class: 'peh-note', text: request.scopeNote }),
           request.similarCount > 0 &&
@@ -64,7 +66,7 @@ export class ConfirmModal {
         this.#close = null;
         backdrop.remove();
         if (previouslyFocused?.isConnected) previouslyFocused.focus?.({ preventScroll: true });
-        resolve({ confirmed, hideSimilar: confirmed && request.similarCount > 0 && hideSimilarInput.checked });
+        resolve({ confirmed, hideSimilar: confirmed && request.similarCount > 0 && hideSimilarInput.checked, name: nameInput.value.trim() });
       };
       this.#close = () => finish(false);
 
@@ -81,6 +83,9 @@ export class ConfirmModal {
           if (event.key === 'Escape') {
             event.preventDefault();
             finish(false);
+          } else if (event.key === 'Enter' && event.target === nameInput) {
+            event.preventDefault();
+            finish(true);
           } else if (event.key === 'Tab') {
             trapFocus(event, dialog);
           }
@@ -88,7 +93,8 @@ export class ConfirmModal {
       }
 
       this.#uiHost.getContainer().appendChild(backdrop);
-      confirmButton.focus({ preventScroll: true });
+      nameInput.focus({ preventScroll: true });
+      nameInput.select();
     });
   }
 
