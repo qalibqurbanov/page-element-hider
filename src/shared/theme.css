@@ -1,0 +1,69 @@
+/*
+ * One palette for the popup, the settings page and the tooltips.
+ * Ink-tinted neutrals and a single violet accent from the same colour family, plus a muted
+ * red used only for destructive actions. Nothing else.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f6f5fb;
+  --panel: #ffffff;
+  --raised: #efeef8;
+  --line: rgba(36, 28, 110, 0.09);
+  --line-strong: rgba(36, 28, 110, 0.17);
+
+  --text: #14121f;
+  --muted: #6a6783;
+  --faint: #a09db6;
+
+  --accent: #5b49e6;
+  --accent-soft: rgba(91, 73, 230, 0.1);
+  --danger: #d4334a;
+
+  --ink: #14121f;
+  --on-ink: #ffffff;
+  --track: #d6d3e6;
+
+  --focus: 0 0 0 3px rgba(91, 73, 230, 0.22);
+  --shadow-pop: 0 18px 40px -16px rgba(30, 20, 90, 0.35);
+
+  --tip-bg: #14121f;
+  --tip-fg: #f4f3fb;
+  --tip-line: rgba(255, 255, 255, 0.08);
+  --tip-edge: #8e7dff;
+  --tip-glow: rgba(142, 125, 255, 0.4);
+
+  --font: "Inter", ui-sans-serif, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a10;
+    --panel: #0f0f17;
+    --raised: #171723;
+    --line: rgba(170, 160, 255, 0.09);
+    --line-strong: rgba(170, 160, 255, 0.17);
+
+    --text: #eae9f5;
+    --muted: #8b89a3;
+    --faint: #5a5873;
+
+    --accent: #8e7dff;
+    --accent-soft: rgba(142, 125, 255, 0.14);
+    --danger: #f2707f;
+
+    --ink: #eae9f5;
+    --on-ink: #0a0a10;
+    --track: #2c2b3d;
+
+    --focus: 0 0 0 3px rgba(142, 125, 255, 0.3);
+    --shadow-pop: 0 18px 44px -14px rgba(0, 0, 0, 0.8);
+
+    --tip-bg: #1d1c2b;
+    --tip-fg: #eae9f5;
+    --tip-line: rgba(170, 160, 255, 0.16);
+    --tip-edge: #9b8cff;
+    --tip-glow: rgba(142, 125, 255, 0.35);
+  }
+}

@@ -77,6 +77,14 @@ export class RuleStore {
     });
   }
 
+  /** Deletes the rules with the given ids (e.g. every rule shown for one site). */
+  removeMany(ids) {
+    const targets = new Set(ids);
+    return this.#mutate((map) => {
+      for (const id of targets) delete map[id];
+    });
+  }
+
   /** Deletes every rule whose own hostname is exactly `hostname`. */
   removeForHostname(hostname) {
     const target = normalizeHostname(hostname);

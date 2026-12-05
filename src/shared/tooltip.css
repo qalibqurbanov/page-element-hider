@@ -1,0 +1,51 @@
+/* Tooltip look - shared by the popup and the settings page (see tooltip.js; colours: theme.css). */
+.tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: 288px;
+  padding: 8px 11px;
+  overflow: visible;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tip-bg);
+  color: var(--tip-fg);
+  font: 450 12.5px/1.45 var(--font, ui-sans-serif, system-ui, sans-serif);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 140ms ease, transform 140ms ease;
+  z-index: 2147483647;
+}
+.tip[data-side="bottom"] { transform: translateY(-3px); }
+.tip.is-visible { opacity: 1; transform: none; }
+
+/* arrow: a plain triangle in the tooltip colour, aimed at its control by tooltip.js */
+.tip::before {
+  content: "";
+  position: absolute;
+  left: var(--arrow-x, 50%);
+  width: 12px;
+  height: 6px;
+  margin-left: -6px;
+  background: var(--tip-bg);
+  pointer-events: none;
+}
+.tip[data-side="top"]::before { bottom: -6px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.tip[data-side="bottom"]::before { top: -6px; clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+.tip[data-side="inside"]::before { display: none; } /* slid over its own control to stay inside a small window */
+
+@media (prefers-reduced-motion: reduce) {
+  .tip { transition: none; transform: none; }
+}
+
+/* notes (examples, shortcuts, tips): each on its own line, set apart under the sentence */
+.tip-notes { display: flex; flex-direction: column; gap: 9px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--tip-line); }
+.tip-note { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.tip-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; opacity: 0.55; text-transform: uppercase; }
+.tip-code { padding: 2px 7px; border-radius: 5px; background: rgba(255, 255, 255, 0.09); font: 500 12px/1.5 var(--mono, ui-monospace, monospace); letter-spacing: 0; }
+.tip-note-text { opacity: 0.9; }

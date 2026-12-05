@@ -4,7 +4,7 @@ import { api } from '../shared/browser-api.js';
  * The only module that talks to chrome.storage directly.
  *
  * chrome.storage.local is used (not localStorage, which is per-origin and invisible to
- * the popup/options pages, and not storage.sync, which caps items at 8 KB).
+ * the popup/settings pages, and not storage.sync, which caps items at 8 KB).
  */
 
 export async function readValue(key, fallback) {
