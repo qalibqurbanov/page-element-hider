@@ -4,53 +4,50 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page Element Hider</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="../shared/tooltip.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main class="popup">
-      <header class="popup-header">
-        <img src="../../assets/icons/icon32.png" alt="" width="26" height="26" />
+      <header class="top">
+        <img class="logo" src="../../assets/icons/icon32.png" alt="" width="22" height="22" />
         <h1>Page Element Hider</h1>
-        <button id="settings-button" class="icon-button" type="button" data-i18n-title="popupOpenSettings" data-i18n-aria-label="popupOpenSettings">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <input id="enabled-toggle" class="switch" type="checkbox" role="switch" data-i18n-aria-label="globalSwitchLabel" data-i18n-tip="globalSwitchTip" />
+        <button id="settings-button" class="icon-button" type="button" data-i18n-tip="popupOpenSettings" data-i18n-aria-label="popupOpenSettings">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M10.3 4.3a1.7 1.7 0 0 1 3.4 0 1.7 1.7 0 0 0 2.5 1.1 1.7 1.7 0 0 1 2.4 2.4 1.7 1.7 0 0 0 1.1 2.5 1.7 1.7 0 0 1 0 3.4 1.7 1.7 0 0 0-1.1 2.5 1.7 1.7 0 0 1-2.4 2.4 1.7 1.7 0 0 0-2.5 1.1 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-2.5-1.1 1.7 1.7 0 0 1-2.4-2.4 1.7 1.7 0 0 0-1.1-2.5 1.7 1.7 0 0 1 0-3.4 1.7 1.7 0 0 0 1.1-2.5 1.7 1.7 0 0 1 2.4-2.4 1.7 1.7 0 0 0 2.5-1.1z" />
             <circle cx="12" cy="12" r="3" />
           </svg>
         </button>
       </header>
 
-      <section class="section" aria-labelledby="section-extension">
-        <h2 id="section-extension" class="section-title" data-i18n="popupSectionExtension">Extension</h2>
-        <label class="card" data-i18n-title="popupHidingTip">
-          <span class="tile" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+      <section class="group">
+        <label class="row site" id="site-card" for="site-toggle" data-i18n-tip="popupSiteTip">
+          <span id="site-tile" class="tile" aria-hidden="true"></span>
+          <span class="row-text">
+            <span id="site-name" class="row-title" data-i18n="popupNoSite">Not a website</span>
+            <span id="site-meta" class="row-sub"></span>
           </span>
-          <span class="card-text">
-            <span class="card-title" data-i18n="popupHidingTitle">Hiding</span>
-            <span class="muted" data-i18n="popupHidingSub">All sites</span>
-          </span>
-          <input id="enabled-toggle" class="switch" type="checkbox" role="switch" data-i18n-aria-label="popupHidingTitle" />
-        </label>
-      </section>
-
-      <section class="section" id="site-section" aria-labelledby="section-site">
-        <h2 id="section-site" class="section-title" data-i18n="popupSectionSite">This site</h2>
-        <label class="card" data-i18n-title="popupSiteTip">
-          <span id="site-tile" class="tile tile-letter" aria-hidden="true">–</span>
-          <span class="card-text">
-            <span id="site-name" class="card-title" data-i18n="popupNoSite">This site</span>
-            <span id="site-meta" class="muted"></span>
-          </span>
+          <button id="remove-button" class="rule-remove" type="button" hidden data-i18n-tip="popupRemoveTip" data-i18n-aria-label="popupRemove"></button>
           <input id="site-toggle" class="switch" type="checkbox" role="switch" data-i18n-aria-label="popupSectionSite" />
         </label>
+
+        <ul id="rule-list" class="tree" hidden></ul>
+
+        <div id="remove-area" class="remove-area" hidden>
+          <div id="remove-confirm" class="remove-confirm">
+            <span id="remove-question" class="remove-question"></span>
+            <button id="remove-cancel" class="mini" type="button" data-i18n="dialogCancel">Cancel</button>
+            <button id="remove-yes" class="mini mini-danger" type="button" data-i18n="deleteRuleConfirm">Delete</button>
+          </div>
+        </div>
       </section>
 
-      <hr class="divider" />
-
-      <button id="select-button" class="button button-primary" type="button" data-i18n-title="popupSelectTip">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" /><circle cx="12" cy="12" r="2.5" /></svg>
-          <span id="select-label" data-i18n="popupSelect">Pick element</span>
-        </button>
+      <button id="select-button" class="cta" type="button">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" /></svg>
+        <span id="select-label" data-i18n="popupSelect">Pick element</span>
+      </button>
 
       <p id="status" class="status" role="status" hidden></p>
     </main>
